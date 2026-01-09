@@ -178,4 +178,12 @@
     <string name="tree_node_downloads">Downloads</string>
     <string name="tree_node_root">Root</string>
     <string name="tree_node_continue">Continue</string>
+
+    <!-- Skip configuration strings -->
+    <string name="player_skip_config_button">Skip Config</string>
+    <string name="player_skip_config_title">Skip Configuration</string>
+    <string name="player_skip_intro_label">Skip Intro (seconds)</string>
+    <string name="player_skip_outro_label">Skip Outro (seconds)</string>
+    <string name="player_skip_config_save">Save</string>
+    <string name="player_skip_config_cancel">Cancel</string>
 </resources>

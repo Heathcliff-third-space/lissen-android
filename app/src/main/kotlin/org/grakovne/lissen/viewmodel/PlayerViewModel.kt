@@ -11,6 +11,7 @@ import kotlinx.coroutines.launch
 import org.grakovne.lissen.lib.domain.Bookmark
 import org.grakovne.lissen.lib.domain.DetailedItem
 import org.grakovne.lissen.lib.domain.PlayingChapter
+import org.grakovne.lissen.lib.domain.SkipTimeConfig
 import org.grakovne.lissen.lib.domain.TimerOption
 import org.grakovne.lissen.persistence.preferences.LissenSharedPreferences
 import org.grakovne.lissen.playback.MediaRepository
@@ -151,6 +152,15 @@ class PlayerViewModel
     fun prepareAndPlay() {
       val playingBook = preferences.getPlayingBook() ?: return
       mediaRepository.prepareAndPlay(playingBook)
+    }
+
+    fun getSkipTimeConfig(bookId: String): SkipTimeConfig = preferences.getSkipTimeConfig(bookId)
+
+    fun saveSkipTimeConfig(
+      bookId: String,
+      config: SkipTimeConfig,
+    ) {
+      preferences.saveSkipTimeConfig(bookId, config)
     }
 
     companion object {

@@ -23,13 +23,17 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Bookmarks
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.typography
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -51,6 +55,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil3.ImageLoader
 import org.grakovne.lissen.R
 import org.grakovne.lissen.lib.domain.DetailedItem
+import org.grakovne.lissen.lib.domain.SkipTimeConfig
 import org.grakovne.lissen.ui.icons.Search
 import org.grakovne.lissen.ui.navigation.AppNavigationService
 import org.grakovne.lissen.ui.screens.player.composable.BookmarksComposable
@@ -97,6 +102,10 @@ fun PlayerScreen(
   var itemDetailsSelected by remember { mutableStateOf(false) }
   var bookmarksSelected by remember { mutableStateOf(false) }
 
+  var skipConfigDialogVisible by remember { mutableStateOf(false) }
+  var skipIntroSeconds by remember { mutableStateOf("0") }
+  var skipOutroSeconds by remember { mutableStateOf("0") }
+
   val screenTitle =
     when (playingQueueExpanded) {
       true -> provideNowPlayingTitle(libraryViewModel.fetchPreferredLibraryType(), context)
@@ -108,6 +117,29 @@ fun PlayerScreen(
       searchRequested -> playerViewModel.dismissSearch()
       playingQueueExpanded -> playerViewModel.collapsePlayingQueue()
       else -> navController.showLibrary(clearHistory = true)
+    }
+  }
+
+  fun saveSkipConfig() {
+    playingBook?.id?.let { bookId ->
+      val intro = skipIntroSeconds.toIntOrNull() ?: 0
+      val outro = skipOutroSeconds.toIntOrNull() ?: 0
+      val config =
+        SkipTimeConfig(
+          skipIntroSeconds = intro,
+          skipOutroSeconds = outro,
+        )
+      playerViewModel.saveSkipTimeConfig(bookId, config)
+      skipConfigDialogVisible = false
+    }
+  }
+
+  // 初始化跳过配置
+  LaunchedEffect(playingBook) {
+    playingBook?.id?.let { bookId ->
+      val config = playerViewModel.getSkipTimeConfig(bookId)
+      skipIntroSeconds = config.skipIntroSeconds.toString()
+      skipOutroSeconds = config.skipOutroSeconds.toString()
     }
   }
 
@@ -191,6 +223,16 @@ fun PlayerScreen(
                 Icon(
                   imageVector = Icons.Outlined.Bookmarks,
                   contentDescription = null,
+                )
+              }
+
+              IconButton(
+                onClick = { skipConfigDialogVisible = true },
+                modifier = Modifier.padding(end = 4.dp),
+              ) {
+                Icon(
+                  imageVector = Icons.Outlined.Settings,
+                  contentDescription = stringResource(R.string.player_skip_config_button),
                 )
               }
 
@@ -327,6 +369,47 @@ fun PlayerScreen(
     BookmarksComposable(
       playerViewModel = playerViewModel,
       onDismissRequest = { bookmarksSelected = false },
+    )
+  }
+
+  // 跳过配置对话框
+  if (skipConfigDialogVisible) {
+    AlertDialog(
+      onDismissRequest = { skipConfigDialogVisible = false },
+      title = { Text(stringResource(R.string.player_skip_config_title)) },
+      text = {
+        Column {
+          OutlinedTextField(
+            value = skipIntroSeconds,
+            onValueChange = { skipIntroSeconds = it },
+            label = { Text(stringResource(R.string.player_skip_intro_label)) },
+            placeholder = { Text("0") },
+            singleLine = true,
+          )
+          Spacer(modifier = Modifier.height(16.dp))
+          OutlinedTextField(
+            value = skipOutroSeconds,
+            onValueChange = { skipOutroSeconds = it },
+            label = { Text(stringResource(R.string.player_skip_outro_label)) },
+            placeholder = { Text("0") },
+            singleLine = true,
+          )
+        }
+      },
+      confirmButton = {
+        TextButton(
+          onClick = { saveSkipConfig() },
+        ) {
+          Text(stringResource(R.string.player_skip_config_save))
+        }
+      },
+      dismissButton = {
+        TextButton(
+          onClick = { skipConfigDialogVisible = false },
+        ) {
+          Text(stringResource(R.string.player_skip_config_cancel))
+        }
+      },
     )
   }
 }

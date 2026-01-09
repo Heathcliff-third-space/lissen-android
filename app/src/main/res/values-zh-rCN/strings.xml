@@ -178,4 +178,10 @@
     <string name="tree_node_downloads">已下载</string>
     <string name="tree_node_root">根目录</string>
     <string name="tree_node_continue">继续收听</string>
+    <string name="player_skip_config_button">跳过设置</string>
+    <string name="player_skip_config_title">跳过功能设置</string>
+    <string name="player_skip_intro_label">跳过片头时长(秒)</string>
+    <string name="player_skip_outro_label">跳过片尾时长(秒)</string>
+    <string name="player_skip_config_save">保存</string>
+    <string name="player_skip_config_cancel">取消</string>
 </resources>
