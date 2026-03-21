@@ -50,7 +50,7 @@ android {
   defaultConfig {
     val commitHash = gitCommitHash()
     
-    applicationId = "org.grakovne.lissen"
+    applicationId = "org.grakovne.lissen.V2"
     minSdk = 28
     targetSdk = 36
     versionCode = 10820
