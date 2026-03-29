@@ -22,6 +22,7 @@ import org.grakovne.lissen.lib.domain.DownloadOption
 import org.grakovne.lissen.lib.domain.Library
 import org.grakovne.lissen.lib.domain.LibraryType
 import org.grakovne.lissen.lib.domain.SeekTime
+import org.grakovne.lissen.lib.domain.SkipTimeConfig
 import org.grakovne.lissen.lib.domain.connection.LocalUrl
 import org.grakovne.lissen.lib.domain.connection.ServerRequestHeader
 import org.grakovne.lissen.lib.domain.makeDownloadOption
@@ -439,6 +440,29 @@ class LissenSharedPreferences
       }
     }
 
+    fun saveSkipTimeConfig(
+      bookId: String,
+      config: SkipTimeConfig,
+    ) {
+      val adapter = moshi.adapter(SkipTimeConfig::class.java)
+      val json = adapter.toJson(config)
+      sharedPreferences.edit {
+        putString("${KEY_SKIP_TIME_CONFIG_PREFIX}_$bookId", json)
+      }
+    }
+
+    fun getSkipTimeConfig(bookId: String): SkipTimeConfig =
+      when (val json = sharedPreferences.getString("${KEY_SKIP_TIME_CONFIG_PREFIX}_$bookId", null)) {
+        null -> {
+          SkipTimeConfig.Default
+        }
+
+        else -> {
+          val adapter = moshi.adapter(SkipTimeConfig::class.java)
+          adapter.fromJson(json) ?: SkipTimeConfig.Default
+        }
+      }
+
     fun getSoftwareCodecsEnabled(): Boolean = sharedPreferences.getBoolean(KEY_SOFTWARE_CODECS, false)
 
     fun saveSoftwareCodecsEnabled(value: Boolean) =
@@ -492,6 +516,8 @@ class LissenSharedPreferences
 
       private const val ANDROID_KEYSTORE = "AndroidKeyStore"
       private const val TRANSFORMATION = "AES/GCM/NoPadding"
+
+      private const val KEY_SKIP_TIME_CONFIG_PREFIX = "skip_time_config_"
 
       private fun getSecretKey(): SecretKey {
         val keyStore = KeyStore.getInstance(ANDROID_KEYSTORE)
