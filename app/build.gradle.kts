@@ -148,9 +148,6 @@ dependencies {
   implementation(libs.coil.svg)
   implementation(libs.hoko.blur)
 
-
-  implementation("dnsjava:dnsjava:3.5.2")
-
   implementation(libs.androidx.paging.compose)
   
   implementation(libs.androidx.compose.material.icons.extended)
