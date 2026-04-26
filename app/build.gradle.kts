@@ -50,7 +50,7 @@ android {
   defaultConfig {
     val commitHash = gitCommitHash()
     
-    applicationId = "org.grakovne.lissen"
+    applicationId = "org.grakovne.lissen.V2"
     minSdk = 28
     targetSdk = 36
     versionCode = 10908
@@ -147,7 +147,10 @@ dependencies {
   implementation(libs.coil.compose)
   implementation(libs.coil.svg)
   implementation(libs.hoko.blur)
-  
+
+
+  implementation("dnsjava:dnsjava:3.5.2")
+
   implementation(libs.androidx.paging.compose)
   
   implementation(libs.androidx.compose.material.icons.extended)

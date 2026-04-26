@@ -188,4 +188,10 @@
     <string name="settings_screen_client_cert_remove_action">移除证书</string>
     <string name="settings_screen_client_cert_picker_cancelled_toast">未找到 mTLS</string>
     <string name="login_error_client_cert_error">服务器拒绝 mTLS 认证</string>
+    <string name="player_skip_config_button">跳过设置</string>
+    <string name="player_skip_config_title">跳过功能设置</string>
+    <string name="player_skip_intro_label">跳过片头时长(秒)</string>
+    <string name="player_skip_outro_label">跳过片尾时长(秒)</string>
+    <string name="player_skip_config_save">保存</string>
+    <string name="player_skip_config_cancel">取消</string>
 </resources>
