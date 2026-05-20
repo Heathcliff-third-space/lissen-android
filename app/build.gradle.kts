@@ -37,7 +37,7 @@ android {
   }
   
   defaultConfig {
-    applicationId = "org.grakovne.lissen"
+    applicationId = "org.grakovne.lissen.V2"
     minSdk = 28
     targetSdk = 36
     versionCode = 10913
@@ -132,7 +132,7 @@ dependencies {
   implementation(libs.coil.compose)
   implementation(libs.coil.svg)
   implementation(libs.hoko.blur)
-  
+
   implementation(libs.androidx.paging.compose)
   
   implementation(libs.androidx.compose.material.icons.extended)

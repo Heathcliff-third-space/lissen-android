@@ -191,4 +191,10 @@
     <string name="export_logs_title">导出日志</string>
     <string name="export_logs_description">分享诊断数据以便进行故障排查</string>
     <string name="export_logs_no_logs">没有可用日志</string>
+    <string name="player_skip_config_button">跳过设置</string>
+    <string name="player_skip_config_title">跳过功能设置</string>
+    <string name="player_skip_intro_label">跳过片头时长(秒)</string>
+    <string name="player_skip_outro_label">跳过片尾时长(秒)</string>
+    <string name="player_skip_config_save">保存</string>
+    <string name="player_skip_config_cancel">取消</string>
 </resources>
